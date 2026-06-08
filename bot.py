@@ -88,7 +88,7 @@ def parse_partners_url(url: str) -> dict | None:
         "title": title,
         "origin_price": op,
         "sales_price": sp,
-        "discount_rate": round((op - sp) / op * 100),
+        "discount_rate": round((op - sp) / op * 100) if op != sp else int(float(discount_rate or 0)),
         "product_id": product_id,
         "group": group,
     }
@@ -122,7 +122,7 @@ def parse_partners_url_decoded(url: str) -> dict | None:
         "title": title,
         "origin_price": op,
         "sales_price": sp,
-        "discount_rate": round((op - sp) / op * 100),
+        "discount_rate": round((op - sp) / op * 100) if op != sp else int(float(discount_rate or 0)),
         "product_id": product_id,
         "group": group,
     }
